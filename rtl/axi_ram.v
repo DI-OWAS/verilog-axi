@@ -106,42 +106,42 @@ localparam [0:0]
     READ_STATE_IDLE = 1'd0,
     READ_STATE_BURST = 1'd1;
 
-reg [0:0] read_state_reg = READ_STATE_IDLE, read_state_next;
+reg [0:0] read_state_reg, read_state_next;
 
 localparam [1:0]
     WRITE_STATE_IDLE = 2'd0,
     WRITE_STATE_BURST = 2'd1,
     WRITE_STATE_RESP = 2'd2;
 
-reg [1:0] write_state_reg = WRITE_STATE_IDLE, write_state_next;
+reg [1:0] write_state_reg, write_state_next;
 
 reg mem_wr_en;
 reg mem_rd_en;
 
-reg [ID_WIDTH-1:0] read_id_reg = {ID_WIDTH{1'b0}}, read_id_next;
-reg [ADDR_WIDTH-1:0] read_addr_reg = {ADDR_WIDTH{1'b0}}, read_addr_next;
-reg [7:0] read_count_reg = 8'd0, read_count_next;
-reg [2:0] read_size_reg = 3'd0, read_size_next;
-reg [1:0] read_burst_reg = 2'd0, read_burst_next;
-reg [ID_WIDTH-1:0] write_id_reg = {ID_WIDTH{1'b0}}, write_id_next;
-reg [ADDR_WIDTH-1:0] write_addr_reg = {ADDR_WIDTH{1'b0}}, write_addr_next;
-reg [7:0] write_count_reg = 8'd0, write_count_next;
-reg [2:0] write_size_reg = 3'd0, write_size_next;
-reg [1:0] write_burst_reg = 2'd0, write_burst_next;
+reg [ID_WIDTH-1:0] read_id_reg, read_id_next;
+reg [ADDR_WIDTH-1:0] read_addr_reg, read_addr_next;
+reg [7:0] read_count_reg, read_count_next;
+reg [2:0] read_size_reg, read_size_next;
+reg [1:0] read_burst_reg, read_burst_next;
+reg [ID_WIDTH-1:0] write_id_reg, write_id_next;
+reg [ADDR_WIDTH-1:0] write_addr_reg, write_addr_next;
+reg [7:0] write_count_reg, write_count_next;
+reg [2:0] write_size_reg, write_size_next;
+reg [1:0] write_burst_reg, write_burst_next;
 
-reg s_axi_awready_reg = 1'b0, s_axi_awready_next;
-reg s_axi_wready_reg = 1'b0, s_axi_wready_next;
-reg [ID_WIDTH-1:0] s_axi_bid_reg = {ID_WIDTH{1'b0}}, s_axi_bid_next;
-reg s_axi_bvalid_reg = 1'b0, s_axi_bvalid_next;
-reg s_axi_arready_reg = 1'b0, s_axi_arready_next;
-reg [ID_WIDTH-1:0] s_axi_rid_reg = {ID_WIDTH{1'b0}}, s_axi_rid_next;
-reg [DATA_WIDTH-1:0] s_axi_rdata_reg = {DATA_WIDTH{1'b0}}, s_axi_rdata_next;
-reg s_axi_rlast_reg = 1'b0, s_axi_rlast_next;
-reg s_axi_rvalid_reg = 1'b0, s_axi_rvalid_next;
-reg [ID_WIDTH-1:0] s_axi_rid_pipe_reg = {ID_WIDTH{1'b0}};
-reg [DATA_WIDTH-1:0] s_axi_rdata_pipe_reg = {DATA_WIDTH{1'b0}};
-reg s_axi_rlast_pipe_reg = 1'b0;
-reg s_axi_rvalid_pipe_reg = 1'b0;
+reg s_axi_awready_reg, s_axi_awready_next;
+reg s_axi_wready_reg, s_axi_wready_next;
+reg [ID_WIDTH-1:0] s_axi_bid_reg, s_axi_bid_next;
+reg s_axi_bvalid_reg, s_axi_bvalid_next;
+reg s_axi_arready_reg, s_axi_arready_next;
+reg [ID_WIDTH-1:0] s_axi_rid_reg, s_axi_rid_next;
+reg [DATA_WIDTH-1:0] s_axi_rdata_reg, s_axi_rdata_next;
+reg s_axi_rlast_reg, s_axi_rlast_next;
+reg s_axi_rvalid_reg, s_axi_rvalid_next;
+reg [ID_WIDTH-1:0] s_axi_rid_pipe_reg;
+reg [DATA_WIDTH-1:0] s_axi_rdata_pipe_reg;
+reg s_axi_rlast_pipe_reg;
+reg s_axi_rvalid_pipe_reg;
 
 // (* RAM_STYLE="BLOCK" *)
 reg [DATA_WIDTH-1:0] mem[(2**VALID_ADDR_WIDTH)-1:0];

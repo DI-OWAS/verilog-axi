@@ -219,29 +219,29 @@ localparam [2:0]
     STATE_READ = 3'd5,
     STATE_WAIT_IDLE = 3'd6;
 
-reg [2:0] state_reg = STATE_IDLE, state_next;
+reg [2:0] state_reg, state_next;
 
 reg match;
 
-reg [CL_M_COUNT-1:0] m_select_reg = 2'd0, m_select_next;
-reg [ADDR_WIDTH-1:0] axil_addr_reg = {ADDR_WIDTH{1'b0}}, axil_addr_next;
-reg axil_addr_valid_reg = 1'b0, axil_addr_valid_next;
-reg [2:0] axil_prot_reg = 3'b000, axil_prot_next;
-reg [DATA_WIDTH-1:0] axil_data_reg = {DATA_WIDTH{1'b0}}, axil_data_next;
-reg [STRB_WIDTH-1:0] axil_wstrb_reg = {STRB_WIDTH{1'b0}}, axil_wstrb_next;
-reg [1:0] axil_resp_reg = 2'b00, axil_resp_next;
+reg [CL_M_COUNT-1:0] m_select_reg, m_select_next;
+reg [ADDR_WIDTH-1:0] axil_addr_reg, axil_addr_next;
+reg axil_addr_valid_reg, axil_addr_valid_next;
+reg [2:0] axil_prot_reg, axil_prot_next;
+reg [DATA_WIDTH-1:0] axil_data_reg, axil_data_next;
+reg [STRB_WIDTH-1:0] axil_wstrb_reg, axil_wstrb_next;
+reg [1:0] axil_resp_reg, axil_resp_next;
 
-reg [S_COUNT-1:0] s_axil_awready_reg = 0, s_axil_awready_next;
-reg [S_COUNT-1:0] s_axil_wready_reg = 0, s_axil_wready_next;
-reg [S_COUNT-1:0] s_axil_bvalid_reg = 0, s_axil_bvalid_next;
-reg [S_COUNT-1:0] s_axil_arready_reg = 0, s_axil_arready_next;
-reg [S_COUNT-1:0] s_axil_rvalid_reg = 0, s_axil_rvalid_next;
+reg [S_COUNT-1:0] s_axil_awready_reg, s_axil_awready_next;
+reg [S_COUNT-1:0] s_axil_wready_reg, s_axil_wready_next;
+reg [S_COUNT-1:0] s_axil_bvalid_reg, s_axil_bvalid_next;
+reg [S_COUNT-1:0] s_axil_arready_reg, s_axil_arready_next;
+reg [S_COUNT-1:0] s_axil_rvalid_reg, s_axil_rvalid_next;
 
-reg [M_COUNT-1:0] m_axil_awvalid_reg = 0, m_axil_awvalid_next;
-reg [M_COUNT-1:0] m_axil_wvalid_reg = 0, m_axil_wvalid_next;
-reg [M_COUNT-1:0] m_axil_bready_reg = 0, m_axil_bready_next;
-reg [M_COUNT-1:0] m_axil_arvalid_reg = 0, m_axil_arvalid_next;
-reg [M_COUNT-1:0] m_axil_rready_reg = 0, m_axil_rready_next;
+reg [M_COUNT-1:0] m_axil_awvalid_reg, m_axil_awvalid_next;
+reg [M_COUNT-1:0] m_axil_wvalid_reg, m_axil_wvalid_next;
+reg [M_COUNT-1:0] m_axil_bready_reg, m_axil_bready_next;
+reg [M_COUNT-1:0] m_axil_arvalid_reg, m_axil_arvalid_next;
+reg [M_COUNT-1:0] m_axil_rready_reg, m_axil_rready_next;
 
 assign s_axil_awready = s_axil_awready_reg;
 assign s_axil_wready = s_axil_wready_reg;

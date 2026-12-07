@@ -127,25 +127,25 @@ localparam [1:0]
     STATE_BURST = 2'd1,
     STATE_RESP = 2'd2;
 
-reg [1:0] state_reg = STATE_IDLE, state_next;
+reg [1:0] state_reg, state_next;
 
-reg [ID_WIDTH-1:0] write_id_reg = {ID_WIDTH{1'b0}}, write_id_next;
-reg [ADDR_WIDTH-1:0] write_addr_reg = {ADDR_WIDTH{1'b0}}, write_addr_next;
-reg write_lock_reg = 1'b0, write_lock_next;
-reg [3:0] write_cache_reg = 4'd0, write_cache_next;
-reg [2:0] write_prot_reg = 3'd0, write_prot_next;
-reg [3:0] write_qos_reg = 4'd0, write_qos_next;
-reg [3:0] write_region_reg = 4'd0, write_region_next;
-reg [AWUSER_WIDTH-1:0] write_awuser_reg = {AWUSER_WIDTH{1'b0}}, write_awuser_next;
-reg write_addr_valid_reg = 1'b0, write_addr_valid_next;
-reg write_last_reg = 1'b0, write_last_next;
-reg [7:0] write_count_reg = 8'd0, write_count_next;
-reg [2:0] write_size_reg = 3'd0, write_size_next;
-reg [1:0] write_burst_reg = 2'd0, write_burst_next;
+reg [ID_WIDTH-1:0] write_id_reg, write_id_next;
+reg [ADDR_WIDTH-1:0] write_addr_reg, write_addr_next;
+reg write_lock_reg, write_lock_next;
+reg [3:0] write_cache_reg, write_cache_next;
+reg [2:0] write_prot_reg, write_prot_next;
+reg [3:0] write_qos_reg, write_qos_next;
+reg [3:0] write_region_reg, write_region_next;
+reg [AWUSER_WIDTH-1:0] write_awuser_reg, write_awuser_next;
+reg write_addr_valid_reg, write_addr_valid_next;
+reg write_last_reg, write_last_next;
+reg [7:0] write_count_reg, write_count_next;
+reg [2:0] write_size_reg, write_size_next;
+reg [1:0] write_burst_reg, write_burst_next;
 
-reg s_axi_awready_reg = 1'b0, s_axi_awready_next;
-reg [ID_WIDTH-1:0] s_axi_bid_reg = {ID_WIDTH{1'b0}}, s_axi_bid_next;
-reg s_axi_bvalid_reg = 1'b0, s_axi_bvalid_next;
+reg s_axi_awready_reg, s_axi_awready_next;
+reg [ID_WIDTH-1:0] s_axi_bid_reg, s_axi_bid_next;
+reg s_axi_bvalid_reg, s_axi_bvalid_next;
 
 assign s_axi_awready = s_axi_awready_reg;
 assign s_axi_wready = write_addr_valid_reg && ram_wr_cmd_ready;
@@ -283,6 +283,7 @@ always @(posedge clk) begin
         write_addr_valid_reg <= 1'b0;
 
         s_axi_awready_reg <= 1'b0;
+        s_axi_bid_reg <= {ID_WIDTH{1'b0}};
         s_axi_bvalid_reg <= 1'b0;
     end
 end
