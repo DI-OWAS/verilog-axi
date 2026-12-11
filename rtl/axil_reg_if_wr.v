@@ -74,16 +74,16 @@ module axil_reg_if_wr #
 
 parameter TIMEOUT_WIDTH = $clog2(TIMEOUT);
 
-reg [TIMEOUT_WIDTH-1:0] timeout_count_reg = 0, timeout_count_next;
+reg [TIMEOUT_WIDTH-1:0] timeout_count_reg, timeout_count_next;
 
-reg [ADDR_WIDTH-1:0] s_axil_awaddr_reg = {ADDR_WIDTH{1'b0}}, s_axil_awaddr_next;
-reg s_axil_awvalid_reg = 1'b0, s_axil_awvalid_next;
-reg [DATA_WIDTH-1:0] s_axil_wdata_reg = {DATA_WIDTH{1'b0}}, s_axil_wdata_next;
-reg [STRB_WIDTH-1:0] s_axil_wstrb_reg = {STRB_WIDTH{1'b0}}, s_axil_wstrb_next;
-reg s_axil_wvalid_reg = 1'b0, s_axil_wvalid_next;
-reg s_axil_bvalid_reg = 1'b0, s_axil_bvalid_next;
+reg [ADDR_WIDTH-1:0] s_axil_awaddr_reg, s_axil_awaddr_next;
+reg s_axil_awvalid_reg, s_axil_awvalid_next;
+reg [DATA_WIDTH-1:0] s_axil_wdata_reg, s_axil_wdata_next;
+reg [STRB_WIDTH-1:0] s_axil_wstrb_reg, s_axil_wstrb_next;
+reg s_axil_wvalid_reg, s_axil_wvalid_next;
+reg s_axil_bvalid_reg, s_axil_bvalid_next;
 
-reg reg_wr_en_reg = 1'b0, reg_wr_en_next;
+reg reg_wr_en_reg, reg_wr_en_next;
 
 assign s_axil_awready = !s_axil_awvalid_reg;
 assign s_axil_wready = !s_axil_wvalid_reg;

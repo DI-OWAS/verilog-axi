@@ -83,15 +83,15 @@ if (AR_REG_TYPE > 1) begin
 // skid buffer, no bubble cycles
 
 // datapath registers
-reg                    s_axil_arready_reg = 1'b0;
+reg                    s_axil_arready_reg;
 
-reg [ADDR_WIDTH-1:0]   m_axil_araddr_reg   = {ADDR_WIDTH{1'b0}};
-reg [2:0]              m_axil_arprot_reg   = 3'd0;
-reg                    m_axil_arvalid_reg  = 1'b0, m_axil_arvalid_next;
+reg [ADDR_WIDTH-1:0]   m_axil_araddr_reg;
+reg [2:0]              m_axil_arprot_reg;
+reg                    m_axil_arvalid_reg, m_axil_arvalid_next;
 
-reg [ADDR_WIDTH-1:0]   temp_m_axil_araddr_reg   = {ADDR_WIDTH{1'b0}};
-reg [2:0]              temp_m_axil_arprot_reg   = 3'd0;
-reg                    temp_m_axil_arvalid_reg  = 1'b0, temp_m_axil_arvalid_next;
+reg [ADDR_WIDTH-1:0]   temp_m_axil_araddr_reg;
+reg [2:0]              temp_m_axil_arprot_reg;
+reg                    temp_m_axil_arvalid_reg, temp_m_axil_arvalid_next;
 
 // datapath control
 reg store_axil_ar_input_to_output;
@@ -165,11 +165,11 @@ end else if (AR_REG_TYPE == 1) begin
 // simple register, inserts bubble cycles
 
 // datapath registers
-reg                    s_axil_arready_reg = 1'b0;
+reg                    s_axil_arready_reg;
 
-reg [ADDR_WIDTH-1:0]   m_axil_araddr_reg   = {ADDR_WIDTH{1'b0}};
-reg [2:0]              m_axil_arprot_reg   = 3'd0;
-reg                    m_axil_arvalid_reg  = 1'b0, m_axil_arvalid_next;
+reg [ADDR_WIDTH-1:0]   m_axil_araddr_reg;
+reg [2:0]              m_axil_arprot_reg;
+reg                    m_axil_arvalid_reg, m_axil_arvalid_next;
 
 // datapath control
 reg store_axil_ar_input_to_output;
@@ -229,15 +229,15 @@ if (R_REG_TYPE > 1) begin
 // skid buffer, no bubble cycles
 
 // datapath registers
-reg                   m_axil_rready_reg = 1'b0;
+reg                   m_axil_rready_reg;
 
-reg [DATA_WIDTH-1:0]  s_axil_rdata_reg  = {DATA_WIDTH{1'b0}};
-reg [1:0]             s_axil_rresp_reg  = 2'b0;
-reg                   s_axil_rvalid_reg = 1'b0, s_axil_rvalid_next;
+reg [DATA_WIDTH-1:0]  s_axil_rdata_reg;
+reg [1:0]             s_axil_rresp_reg;
+reg                   s_axil_rvalid_reg, s_axil_rvalid_next;
 
-reg [DATA_WIDTH-1:0]  temp_s_axil_rdata_reg  = {DATA_WIDTH{1'b0}};
-reg [1:0]             temp_s_axil_rresp_reg  = 2'b0;
-reg                   temp_s_axil_rvalid_reg = 1'b0, temp_s_axil_rvalid_next;
+reg [DATA_WIDTH-1:0]  temp_s_axil_rdata_reg;
+reg [1:0]             temp_s_axil_rresp_reg;
+reg                   temp_s_axil_rvalid_reg, temp_s_axil_rvalid_next;
 
 // datapath control
 reg store_axil_r_input_to_output;
@@ -311,11 +311,11 @@ end else if (R_REG_TYPE == 1) begin
 // simple register, inserts bubble cycles
 
 // datapath registers
-reg                   m_axil_rready_reg = 1'b0;
+reg                   m_axil_rready_reg;
 
-reg [DATA_WIDTH-1:0]  s_axil_rdata_reg  = {DATA_WIDTH{1'b0}};
-reg [1:0]             s_axil_rresp_reg  = 2'b0;
-reg                   s_axil_rvalid_reg = 1'b0, s_axil_rvalid_next;
+reg [DATA_WIDTH-1:0]  s_axil_rdata_reg;
+reg [1:0]             s_axil_rresp_reg;
+reg                   s_axil_rvalid_reg, s_axil_rvalid_next;
 
 // datapath control
 reg store_axil_r_input_to_output;

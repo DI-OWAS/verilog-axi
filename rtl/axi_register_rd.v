@@ -117,33 +117,33 @@ if (AR_REG_TYPE > 1) begin
 // skid buffer, no bubble cycles
 
 // datapath registers
-reg                    s_axi_arready_reg = 1'b0;
+reg                    s_axi_arready_reg;
 
-reg [ID_WIDTH-1:0]     m_axi_arid_reg     = {ID_WIDTH{1'b0}};
-reg [ADDR_WIDTH-1:0]   m_axi_araddr_reg   = {ADDR_WIDTH{1'b0}};
-reg [7:0]              m_axi_arlen_reg    = 8'd0;
-reg [2:0]              m_axi_arsize_reg   = 3'd0;
-reg [1:0]              m_axi_arburst_reg  = 2'd0;
-reg                    m_axi_arlock_reg   = 1'b0;
-reg [3:0]              m_axi_arcache_reg  = 4'd0;
-reg [2:0]              m_axi_arprot_reg   = 3'd0;
-reg [3:0]              m_axi_arqos_reg    = 4'd0;
-reg [3:0]              m_axi_arregion_reg = 4'd0;
-reg [ARUSER_WIDTH-1:0] m_axi_aruser_reg   = {ARUSER_WIDTH{1'b0}};
-reg                    m_axi_arvalid_reg  = 1'b0, m_axi_arvalid_next;
+reg [ID_WIDTH-1:0]     m_axi_arid_reg;
+reg [ADDR_WIDTH-1:0]   m_axi_araddr_reg;
+reg [7:0]              m_axi_arlen_reg;
+reg [2:0]              m_axi_arsize_reg;
+reg [1:0]              m_axi_arburst_reg;
+reg                    m_axi_arlock_reg;
+reg [3:0]              m_axi_arcache_reg;
+reg [2:0]              m_axi_arprot_reg;
+reg [3:0]              m_axi_arqos_reg;
+reg [3:0]              m_axi_arregion_reg;
+reg [ARUSER_WIDTH-1:0] m_axi_aruser_reg;
+reg                    m_axi_arvalid_reg, m_axi_arvalid_next;
 
-reg [ID_WIDTH-1:0]     temp_m_axi_arid_reg     = {ID_WIDTH{1'b0}};
-reg [ADDR_WIDTH-1:0]   temp_m_axi_araddr_reg   = {ADDR_WIDTH{1'b0}};
-reg [7:0]              temp_m_axi_arlen_reg    = 8'd0;
-reg [2:0]              temp_m_axi_arsize_reg   = 3'd0;
-reg [1:0]              temp_m_axi_arburst_reg  = 2'd0;
-reg                    temp_m_axi_arlock_reg   = 1'b0;
-reg [3:0]              temp_m_axi_arcache_reg  = 4'd0;
-reg [2:0]              temp_m_axi_arprot_reg   = 3'd0;
-reg [3:0]              temp_m_axi_arqos_reg    = 4'd0;
-reg [3:0]              temp_m_axi_arregion_reg = 4'd0;
-reg [ARUSER_WIDTH-1:0] temp_m_axi_aruser_reg   = {ARUSER_WIDTH{1'b0}};
-reg                    temp_m_axi_arvalid_reg  = 1'b0, temp_m_axi_arvalid_next;
+reg [ID_WIDTH-1:0]     temp_m_axi_arid_reg;
+reg [ADDR_WIDTH-1:0]   temp_m_axi_araddr_reg;
+reg [7:0]              temp_m_axi_arlen_reg;
+reg [2:0]              temp_m_axi_arsize_reg;
+reg [1:0]              temp_m_axi_arburst_reg;
+reg                    temp_m_axi_arlock_reg;
+reg [3:0]              temp_m_axi_arcache_reg;
+reg [2:0]              temp_m_axi_arprot_reg;
+reg [3:0]              temp_m_axi_arqos_reg;
+reg [3:0]              temp_m_axi_arregion_reg;
+reg [ARUSER_WIDTH-1:0] temp_m_axi_aruser_reg;
+reg                    temp_m_axi_arvalid_reg, temp_m_axi_arvalid_next;
 
 // datapath control
 reg store_axi_ar_input_to_output;
@@ -253,20 +253,20 @@ end else if (AR_REG_TYPE == 1) begin
 // simple register, inserts bubble cycles
 
 // datapath registers
-reg                    s_axi_arready_reg = 1'b0;
+reg                    s_axi_arready_reg;
 
-reg [ID_WIDTH-1:0]     m_axi_arid_reg     = {ID_WIDTH{1'b0}};
-reg [ADDR_WIDTH-1:0]   m_axi_araddr_reg   = {ADDR_WIDTH{1'b0}};
-reg [7:0]              m_axi_arlen_reg    = 8'd0;
-reg [2:0]              m_axi_arsize_reg   = 3'd0;
-reg [1:0]              m_axi_arburst_reg  = 2'd0;
-reg                    m_axi_arlock_reg   = 1'b0;
-reg [3:0]              m_axi_arcache_reg  = 4'd0;
-reg [2:0]              m_axi_arprot_reg   = 3'd0;
-reg [3:0]              m_axi_arqos_reg    = 4'd0;
-reg [3:0]              m_axi_arregion_reg = 4'd0;
-reg [ARUSER_WIDTH-1:0] m_axi_aruser_reg   = {ARUSER_WIDTH{1'b0}};
-reg                    m_axi_arvalid_reg  = 1'b0, m_axi_arvalid_next;
+reg [ID_WIDTH-1:0]     m_axi_arid_reg;
+reg [ADDR_WIDTH-1:0]   m_axi_araddr_reg;
+reg [7:0]              m_axi_arlen_reg;
+reg [2:0]              m_axi_arsize_reg;
+reg [1:0]              m_axi_arburst_reg;
+reg                    m_axi_arlock_reg;
+reg [3:0]              m_axi_arcache_reg;
+reg [2:0]              m_axi_arprot_reg;
+reg [3:0]              m_axi_arqos_reg;
+reg [3:0]              m_axi_arregion_reg;
+reg [ARUSER_WIDTH-1:0] m_axi_aruser_reg;
+reg                    m_axi_arvalid_reg, m_axi_arvalid_next;
 
 // datapath control
 reg store_axi_ar_input_to_output;
@@ -353,21 +353,21 @@ if (R_REG_TYPE > 1) begin
 // skid buffer, no bubble cycles
 
 // datapath registers
-reg                   m_axi_rready_reg = 1'b0;
+reg                   m_axi_rready_reg;
 
-reg [ID_WIDTH-1:0]    s_axi_rid_reg    = {ID_WIDTH{1'b0}};
-reg [DATA_WIDTH-1:0]  s_axi_rdata_reg  = {DATA_WIDTH{1'b0}};
-reg [1:0]             s_axi_rresp_reg  = 2'b0;
-reg                   s_axi_rlast_reg  = 1'b0;
-reg [RUSER_WIDTH-1:0] s_axi_ruser_reg  = {RUSER_WIDTH{1'b0}};
-reg                   s_axi_rvalid_reg = 1'b0, s_axi_rvalid_next;
+reg [ID_WIDTH-1:0]    s_axi_rid_reg;
+reg [DATA_WIDTH-1:0]  s_axi_rdata_reg;
+reg [1:0]             s_axi_rresp_reg;
+reg                   s_axi_rlast_reg;
+reg [RUSER_WIDTH-1:0] s_axi_ruser_reg;
+reg                   s_axi_rvalid_reg, s_axi_rvalid_next;
 
-reg [ID_WIDTH-1:0]    temp_s_axi_rid_reg    = {ID_WIDTH{1'b0}};
-reg [DATA_WIDTH-1:0]  temp_s_axi_rdata_reg  = {DATA_WIDTH{1'b0}};
-reg [1:0]             temp_s_axi_rresp_reg  = 2'b0;
-reg                   temp_s_axi_rlast_reg  = 1'b0;
-reg [RUSER_WIDTH-1:0] temp_s_axi_ruser_reg  = {RUSER_WIDTH{1'b0}};
-reg                   temp_s_axi_rvalid_reg = 1'b0, temp_s_axi_rvalid_next;
+reg [ID_WIDTH-1:0]    temp_s_axi_rid_reg;
+reg [DATA_WIDTH-1:0]  temp_s_axi_rdata_reg;
+reg [1:0]             temp_s_axi_rresp_reg;
+reg                   temp_s_axi_rlast_reg;
+reg [RUSER_WIDTH-1:0] temp_s_axi_ruser_reg;
+reg                   temp_s_axi_rvalid_reg, temp_s_axi_rvalid_next;
 
 // datapath control
 reg store_axi_r_input_to_output;
@@ -453,14 +453,14 @@ end else if (R_REG_TYPE == 1) begin
 // simple register, inserts bubble cycles
 
 // datapath registers
-reg                   m_axi_rready_reg = 1'b0;
+reg                   m_axi_rready_reg;
 
-reg [ID_WIDTH-1:0]    s_axi_rid_reg    = {ID_WIDTH{1'b0}};
-reg [DATA_WIDTH-1:0]  s_axi_rdata_reg  = {DATA_WIDTH{1'b0}};
-reg [1:0]             s_axi_rresp_reg  = 2'b0;
-reg                   s_axi_rlast_reg  = 1'b0;
-reg [RUSER_WIDTH-1:0] s_axi_ruser_reg  = {RUSER_WIDTH{1'b0}};
-reg                   s_axi_rvalid_reg = 1'b0, s_axi_rvalid_next;
+reg [ID_WIDTH-1:0]    s_axi_rid_reg;
+reg [DATA_WIDTH-1:0]  s_axi_rdata_reg;
+reg [1:0]             s_axi_rresp_reg;
+reg                   s_axi_rlast_reg;
+reg [RUSER_WIDTH-1:0] s_axi_ruser_reg;
+reg                   s_axi_rvalid_reg, s_axi_rvalid_next;
 
 // datapath control
 reg store_axi_r_input_to_output;

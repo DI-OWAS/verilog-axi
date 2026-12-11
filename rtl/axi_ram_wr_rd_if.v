@@ -286,8 +286,8 @@ reg write_eligible;
 reg write_en;
 reg read_en;
 
-reg last_read_reg = 1'b0, last_read_next;
-reg transaction_reg = 1'b0, transaction_next;
+reg last_read_reg, last_read_next;
+reg transaction_reg, transaction_next;
 
 assign ram_cmd_wr_en = write_en;
 assign ram_cmd_rd_en = read_en;
