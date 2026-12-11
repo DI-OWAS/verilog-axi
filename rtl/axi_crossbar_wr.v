@@ -415,7 +415,7 @@ generate
         assign b_acknowledge[M_COUNT_P1-1] = b_grant[M_COUNT_P1-1] && decerr_m_axi_bvalid_reg && m_axi_bready_mux;
 
         assign s_cpl_id = m_axi_bid_mux;
-        assign s_cpl_valid = m_axi_bvalid_mux && m_axi_bready_mux;
+        assign s_cpl_valid = m_axi_bvalid_mux && m_axi_bready_mux && (b_grant_encoded != M_COUNT_P1-1);
 
         // S side register
         axi_register_wr #(

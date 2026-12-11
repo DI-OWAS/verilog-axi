@@ -366,7 +366,7 @@ generate
         assign r_acknowledge[M_COUNT_P1-1] = r_grant[M_COUNT_P1-1] && decerr_m_axi_rvalid_reg && decerr_m_axi_rlast_reg && m_axi_rready_mux;
 
         assign s_cpl_id = m_axi_rid_mux;
-        assign s_cpl_valid = m_axi_rvalid_mux && m_axi_rready_mux && m_axi_rlast_mux;
+        assign s_cpl_valid = m_axi_rvalid_mux && m_axi_rready_mux && m_axi_rlast_mux && (r_grant_encoded != M_COUNT_P1-1);
 
         // S side register
         axi_register_rd #(
