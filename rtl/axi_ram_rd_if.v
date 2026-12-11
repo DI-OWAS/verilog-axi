@@ -123,28 +123,28 @@ localparam [0:0]
     STATE_IDLE = 1'd0,
     STATE_BURST = 1'd1;
 
-reg [0:0] state_reg = STATE_IDLE, state_next;
+reg [0:0] state_reg, state_next;
 
-reg [ID_WIDTH-1:0] read_id_reg = {ID_WIDTH{1'b0}}, read_id_next;
-reg [ADDR_WIDTH-1:0] read_addr_reg = {ADDR_WIDTH{1'b0}}, read_addr_next;
-reg read_lock_reg = 1'b0, read_lock_next;
-reg [3:0] read_cache_reg = 4'd0, read_cache_next;
-reg [2:0] read_prot_reg = 3'd0, read_prot_next;
-reg [3:0] read_qos_reg = 4'd0, read_qos_next;
-reg [3:0] read_region_reg = 4'd0, read_region_next;
-reg [ARUSER_WIDTH-1:0] read_aruser_reg = {ARUSER_WIDTH{1'b0}}, read_aruser_next;
-reg read_addr_valid_reg = 1'b0, read_addr_valid_next;
-reg read_last_reg = 1'b0, read_last_next;
-reg [7:0] read_count_reg = 8'd0, read_count_next;
-reg [2:0] read_size_reg = 3'd0, read_size_next;
-reg [1:0] read_burst_reg = 2'd0, read_burst_next;
+reg [ID_WIDTH-1:0] read_id_reg, read_id_next;
+reg [ADDR_WIDTH-1:0] read_addr_reg, read_addr_next;
+reg read_lock_reg, read_lock_next;
+reg [3:0] read_cache_reg, read_cache_next;
+reg [2:0] read_prot_reg, read_prot_next;
+reg [3:0] read_qos_reg, read_qos_next;
+reg [3:0] read_region_reg, read_region_next;
+reg [ARUSER_WIDTH-1:0] read_aruser_reg, read_aruser_next;
+reg read_addr_valid_reg, read_addr_valid_next;
+reg read_last_reg, read_last_next;
+reg [7:0] read_count_reg, read_count_next;
+reg [2:0] read_size_reg, read_size_next;
+reg [1:0] read_burst_reg, read_burst_next;
 
-reg s_axi_arready_reg = 1'b0, s_axi_arready_next;
-reg [ID_WIDTH-1:0] s_axi_rid_pipe_reg = {ID_WIDTH{1'b0}};
-reg [DATA_WIDTH-1:0] s_axi_rdata_pipe_reg = {DATA_WIDTH{1'b0}};
-reg s_axi_rlast_pipe_reg = 1'b0;
-reg [RUSER_WIDTH-1:0] s_axi_ruser_pipe_reg = {RUSER_WIDTH{1'b0}};
-reg s_axi_rvalid_pipe_reg = 1'b0;
+reg s_axi_arready_reg, s_axi_arready_next;
+reg [ID_WIDTH-1:0] s_axi_rid_pipe_reg;
+reg [DATA_WIDTH-1:0] s_axi_rdata_pipe_reg;
+reg s_axi_rlast_pipe_reg;
+reg [RUSER_WIDTH-1:0] s_axi_ruser_pipe_reg;
+reg s_axi_rvalid_pipe_reg;
 
 assign s_axi_arready = s_axi_arready_reg;
 assign s_axi_rid = PIPELINE_OUTPUT ? s_axi_rid_pipe_reg : ram_rd_resp_id;
