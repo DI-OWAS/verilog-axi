@@ -489,7 +489,7 @@ always @(posedge clk) begin
         state_reg <= STATE_IDLE;
 
         s_axi_arready_reg <= 1'b0;
-        s_axi_rid_reg <= {AXI_ID_WIDTH{1'b0}};
+        s_axi_rid_reg <= 0;
         s_axi_rvalid_reg <= 1'b0;
 
         m_axil_arvalid_reg <= 1'b0;

@@ -328,7 +328,7 @@ generate
         always @(posedge clk) begin
             if (rst) begin
                 w_select_valid_reg <= 1'b0;
-                w_select_reg <= {CL_M_COUNT{1'b0}};
+                w_select_reg <= 0;
                 w_drop_reg <= 1'b0;
             end else begin
                 w_select_valid_reg <= w_select_valid_next;
@@ -586,7 +586,7 @@ generate
             if (rst) begin
                 w_select_valid_reg <= 1'b0;
                 w_select_new_reg <= 1'b1;
-                w_select_reg <= {CL_S_COUNT{1'b0}};
+                w_select_reg <= 0;
             end else begin
                 w_select_valid_reg <= w_select_valid_next;
                 w_select_new_reg <= w_select_new_next;

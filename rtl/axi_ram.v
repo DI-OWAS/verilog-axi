@@ -270,7 +270,7 @@ always @(posedge clk) begin
 
     if (rst) begin
         write_state_reg <= WRITE_STATE_IDLE;
-        s_axi_bid_reg <= {ID_WIDTH{1'b0}};
+        s_axi_bid_reg <= 0;
 
         s_axi_awready_reg <= 1'b0;
         s_axi_wready_reg <= 1'b0;
@@ -361,8 +361,8 @@ always @(posedge clk) begin
     end
 
     if (rst) begin
-        s_axi_rid_reg <= {ID_WIDTH{1'b0}};
-        s_axi_rid_pipe_reg <= {ID_WIDTH{1'b0}};
+        s_axi_rid_reg <= 0;
+        s_axi_rid_pipe_reg <= 0;
         read_state_reg <= READ_STATE_IDLE;
 
         s_axi_arready_reg <= 1'b0;

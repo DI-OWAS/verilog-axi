@@ -283,7 +283,7 @@ always @(posedge clk) begin
         write_addr_valid_reg <= 1'b0;
 
         s_axi_awready_reg <= 1'b0;
-        s_axi_bid_reg <= {ID_WIDTH{1'b0}};
+        s_axi_bid_reg <= 0;
         s_axi_bvalid_reg <= 1'b0;
     end
 end

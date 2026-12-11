@@ -551,7 +551,7 @@ always @(posedge clk) begin
 
         s_axi_awready_reg <= 1'b0;
         s_axi_wready_reg <= 1'b0;
-        s_axi_bid_reg <= {AXI_ID_WIDTH{1'b0}};
+        s_axi_bid_reg <= 0;
         s_axi_bvalid_reg <= 1'b0;
 
         m_axil_awvalid_reg <= 1'b0;
