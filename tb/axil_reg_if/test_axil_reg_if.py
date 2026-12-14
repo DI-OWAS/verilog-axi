@@ -58,6 +58,8 @@ class TB(object):
 
         self.mem = mmap.mmap(-1, 16384)
 
+        self.reset_seen = False
+
         cocotb.start_soon(self.run_reg_read())
         cocotb.start_soon(self.run_reg_write())
 
@@ -83,6 +85,15 @@ class TB(object):
         await RisingEdge(self.dut.clk)
         await RisingEdge(self.dut.clk)
 
+    def in_reset(self):
+        # reg_*_en are undefined until the DUT has been reset, and COCOTB_RESOLVE_X
+        # may read them as 1, so ignore the register interface until then
+        rst = self.dut.rst.value
+        if rst.is_resolvable and rst.integer:
+            self.reset_seen = True
+            return True
+        return not self.reset_seen
+
     async def run_reg_read(self):
         byte_lanes = len(self.dut.reg_wr_strb)
 
@@ -91,6 +102,9 @@ class TB(object):
             self.dut.reg_rd_wait.value = 0
             self.dut.reg_rd_ack.value = 0
             await RisingEdge(self.dut.clk)
+
+            if self.in_reset():
+                continue
 
             addr = (self.dut.reg_rd_addr.value.integer // byte_lanes) * byte_lanes
 
@@ -116,6 +130,9 @@ class TB(object):
             self.dut.reg_wr_wait.value = 0
             self.dut.reg_wr_ack.value = 0
             await RisingEdge(self.dut.clk)
+
+            if self.in_reset():
+                continue
 
             addr = (self.dut.reg_wr_addr.value.integer // byte_lanes) * byte_lanes
             data = self.dut.reg_wr_data.value.integer
