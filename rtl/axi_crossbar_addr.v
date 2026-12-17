@@ -233,16 +233,16 @@ localparam [2:0]
     STATE_IDLE = 3'd0,
     STATE_DECODE = 3'd1;
 
-reg [2:0] state_reg = STATE_IDLE, state_next;
+reg [2:0] state_reg, state_next;
 
-reg s_axi_aready_reg = 0, s_axi_aready_next;
+reg s_axi_aready_reg, s_axi_aready_next;
 
-reg [3:0] m_axi_aregion_reg = 4'd0, m_axi_aregion_next;
-reg [CL_M_COUNT-1:0] m_select_reg = 0, m_select_next;
-reg m_axi_avalid_reg = 1'b0, m_axi_avalid_next;
-reg m_decerr_reg = 1'b0, m_decerr_next;
-reg m_wc_valid_reg = 1'b0, m_wc_valid_next;
-reg m_rc_valid_reg = 1'b0, m_rc_valid_next;
+reg [3:0] m_axi_aregion_reg, m_axi_aregion_next;
+reg [CL_M_COUNT-1:0] m_select_reg, m_select_next;
+reg m_axi_avalid_reg, m_axi_avalid_next;
+reg m_decerr_reg, m_decerr_next;
+reg m_wc_valid_reg, m_wc_valid_next;
+reg m_rc_valid_reg, m_rc_valid_next;
 
 assign s_axi_aready = s_axi_aready_reg;
 
@@ -261,7 +261,7 @@ reg match;
 reg trans_start;
 reg trans_complete;
 
-reg [$clog2(S_ACCEPT+1)-1:0] trans_count_reg = 0;
+reg [$clog2(S_ACCEPT+1)-1:0] trans_count_reg;
 wire trans_limit = trans_count_reg >= S_ACCEPT && !trans_complete;
 
 // transfer ID thread tracking
@@ -281,10 +281,6 @@ generate
     genvar n;
 
     for (n = 0; n < S_INT_THREADS; n = n + 1) begin
-        initial begin
-            thread_count_reg[n] <= 0;
-        end
-
         assign thread_active[n] = thread_count_reg[n] != 0;
         assign thread_match[n] = thread_active[n] && thread_id_reg[n] == s_axi_aid;
         assign thread_match_dest[n] = thread_match[n] && thread_m_reg[n] == m_select_next && (M_REGIONS < 2 || thread_region_reg[n] == m_axi_aregion_next);
@@ -411,6 +407,10 @@ always @(posedge clk) begin
     m_axi_aregion_reg <= m_axi_aregion_next;
     m_select_reg <= m_select_next;
     m_decerr_reg <= m_decerr_next;
+
+    if (rst) begin
+        m_select_reg <= 0;
+    end
 end
 
 endmodule

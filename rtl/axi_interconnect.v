@@ -299,35 +299,35 @@ localparam [2:0]
     STATE_READ_DROP = 3'd6,
     STATE_WAIT_IDLE = 3'd7;
 
-reg [2:0] state_reg = STATE_IDLE, state_next;
+reg [2:0] state_reg, state_next;
 
 reg match;
 
-reg [CL_M_COUNT-1:0] m_select_reg = 2'd0, m_select_next;
-reg [ID_WIDTH-1:0] axi_id_reg = {ID_WIDTH{1'b0}}, axi_id_next;
-reg [ADDR_WIDTH-1:0] axi_addr_reg = {ADDR_WIDTH{1'b0}}, axi_addr_next;
-reg axi_addr_valid_reg = 1'b0, axi_addr_valid_next;
-reg [7:0] axi_len_reg = 8'd0, axi_len_next;
-reg [2:0] axi_size_reg = 3'd0, axi_size_next;
-reg [1:0] axi_burst_reg = 2'd0, axi_burst_next;
-reg axi_lock_reg = 1'b0, axi_lock_next;
-reg [3:0] axi_cache_reg = 4'd0, axi_cache_next;
-reg [2:0] axi_prot_reg = 3'b000, axi_prot_next;
-reg [3:0] axi_qos_reg = 4'd0, axi_qos_next;
-reg [3:0] axi_region_reg = 4'd0, axi_region_next;
-reg [AUSER_WIDTH-1:0] axi_auser_reg = {AUSER_WIDTH{1'b0}}, axi_auser_next;
-reg [1:0] axi_bresp_reg = 2'b00, axi_bresp_next;
-reg [BUSER_WIDTH-1:0] axi_buser_reg = {BUSER_WIDTH{1'b0}}, axi_buser_next;
+reg [CL_M_COUNT-1:0] m_select_reg, m_select_next;
+reg [ID_WIDTH-1:0] axi_id_reg, axi_id_next;
+reg [ADDR_WIDTH-1:0] axi_addr_reg, axi_addr_next;
+reg axi_addr_valid_reg, axi_addr_valid_next;
+reg [7:0] axi_len_reg, axi_len_next;
+reg [2:0] axi_size_reg, axi_size_next;
+reg [1:0] axi_burst_reg, axi_burst_next;
+reg axi_lock_reg, axi_lock_next;
+reg [3:0] axi_cache_reg, axi_cache_next;
+reg [2:0] axi_prot_reg, axi_prot_next;
+reg [3:0] axi_qos_reg, axi_qos_next;
+reg [3:0] axi_region_reg, axi_region_next;
+reg [AUSER_WIDTH-1:0] axi_auser_reg, axi_auser_next;
+reg [1:0] axi_bresp_reg, axi_bresp_next;
+reg [BUSER_WIDTH-1:0] axi_buser_reg, axi_buser_next;
 
-reg [S_COUNT-1:0] s_axi_awready_reg = 0, s_axi_awready_next;
-reg [S_COUNT-1:0] s_axi_wready_reg = 0, s_axi_wready_next;
-reg [S_COUNT-1:0] s_axi_bvalid_reg = 0, s_axi_bvalid_next;
-reg [S_COUNT-1:0] s_axi_arready_reg = 0, s_axi_arready_next;
+reg [S_COUNT-1:0] s_axi_awready_reg, s_axi_awready_next;
+reg [S_COUNT-1:0] s_axi_wready_reg, s_axi_wready_next;
+reg [S_COUNT-1:0] s_axi_bvalid_reg, s_axi_bvalid_next;
+reg [S_COUNT-1:0] s_axi_arready_reg, s_axi_arready_next;
 
-reg [M_COUNT-1:0] m_axi_awvalid_reg = 0, m_axi_awvalid_next;
-reg [M_COUNT-1:0] m_axi_bready_reg = 0, m_axi_bready_next;
-reg [M_COUNT-1:0] m_axi_arvalid_reg = 0, m_axi_arvalid_next;
-reg [M_COUNT-1:0] m_axi_rready_reg = 0, m_axi_rready_next;
+reg [M_COUNT-1:0] m_axi_awvalid_reg, m_axi_awvalid_next;
+reg [M_COUNT-1:0] m_axi_bready_reg, m_axi_bready_next;
+reg [M_COUNT-1:0] m_axi_arvalid_reg, m_axi_arvalid_next;
+reg [M_COUNT-1:0] m_axi_rready_reg, m_axi_rready_next;
 
 // internal datapath
 reg  [ID_WIDTH-1:0]    s_axi_rid_int;
@@ -336,7 +336,7 @@ reg  [1:0]             s_axi_rresp_int;
 reg                    s_axi_rlast_int;
 reg  [RUSER_WIDTH-1:0] s_axi_ruser_int;
 reg                    s_axi_rvalid_int;
-reg                    s_axi_rready_int_reg = 1'b0;
+reg                    s_axi_rready_int_reg;
 wire                   s_axi_rready_int_early;
 
 reg  [DATA_WIDTH-1:0]  m_axi_wdata_int;
@@ -344,7 +344,7 @@ reg  [STRB_WIDTH-1:0]  m_axi_wstrb_int;
 reg                    m_axi_wlast_int;
 reg  [WUSER_WIDTH-1:0] m_axi_wuser_int;
 reg                    m_axi_wvalid_int;
-reg                    m_axi_wready_int_reg = 1'b0;
+reg                    m_axi_wready_int_reg;
 wire                   m_axi_wready_int_early;
 
 assign s_axi_awready = s_axi_awready_reg;
@@ -804,19 +804,19 @@ always @(posedge clk) begin
 end
 
 // output datapath logic (R channel)
-reg [ID_WIDTH-1:0]    s_axi_rid_reg    = {ID_WIDTH{1'b0}};
-reg [DATA_WIDTH-1:0]  s_axi_rdata_reg  = {DATA_WIDTH{1'b0}};
-reg [1:0]             s_axi_rresp_reg  = 2'd0;
-reg                   s_axi_rlast_reg  = 1'b0;
-reg [RUSER_WIDTH-1:0] s_axi_ruser_reg  = 1'b0;
-reg [S_COUNT-1:0]     s_axi_rvalid_reg = 1'b0, s_axi_rvalid_next;
+reg [ID_WIDTH-1:0]    s_axi_rid_reg;
+reg [DATA_WIDTH-1:0]  s_axi_rdata_reg;
+reg [1:0]             s_axi_rresp_reg;
+reg                   s_axi_rlast_reg;
+reg [RUSER_WIDTH-1:0] s_axi_ruser_reg;
+reg [S_COUNT-1:0]     s_axi_rvalid_reg, s_axi_rvalid_next;
 
-reg [ID_WIDTH-1:0]    temp_s_axi_rid_reg    = {ID_WIDTH{1'b0}};
-reg [DATA_WIDTH-1:0]  temp_s_axi_rdata_reg  = {DATA_WIDTH{1'b0}};
-reg [1:0]             temp_s_axi_rresp_reg  = 2'd0;
-reg                   temp_s_axi_rlast_reg  = 1'b0;
-reg [RUSER_WIDTH-1:0] temp_s_axi_ruser_reg  = 1'b0;
-reg                   temp_s_axi_rvalid_reg = 1'b0, temp_s_axi_rvalid_next;
+reg [ID_WIDTH-1:0]    temp_s_axi_rid_reg;
+reg [DATA_WIDTH-1:0]  temp_s_axi_rdata_reg;
+reg [1:0]             temp_s_axi_rresp_reg;
+reg                   temp_s_axi_rlast_reg;
+reg [RUSER_WIDTH-1:0] temp_s_axi_ruser_reg;
+reg                   temp_s_axi_rvalid_reg, temp_s_axi_rvalid_next;
 
 // datapath control
 reg store_axi_r_int_to_output;
@@ -897,17 +897,17 @@ always @(posedge clk) begin
 end
 
 // output datapath logic (W channel)
-reg [DATA_WIDTH-1:0]  m_axi_wdata_reg  = {DATA_WIDTH{1'b0}};
-reg [STRB_WIDTH-1:0]  m_axi_wstrb_reg  = {STRB_WIDTH{1'b0}};
-reg                   m_axi_wlast_reg  = 1'b0;
-reg [WUSER_WIDTH-1:0] m_axi_wuser_reg  = 1'b0;
-reg [M_COUNT-1:0]     m_axi_wvalid_reg = 1'b0, m_axi_wvalid_next;
+reg [DATA_WIDTH-1:0]  m_axi_wdata_reg;
+reg [STRB_WIDTH-1:0]  m_axi_wstrb_reg;
+reg                   m_axi_wlast_reg;
+reg [WUSER_WIDTH-1:0] m_axi_wuser_reg;
+reg [M_COUNT-1:0]     m_axi_wvalid_reg, m_axi_wvalid_next;
 
-reg [DATA_WIDTH-1:0]  temp_m_axi_wdata_reg  = {DATA_WIDTH{1'b0}};
-reg [STRB_WIDTH-1:0]  temp_m_axi_wstrb_reg  = {STRB_WIDTH{1'b0}};
-reg                   temp_m_axi_wlast_reg  = 1'b0;
-reg [WUSER_WIDTH-1:0] temp_m_axi_wuser_reg  = 1'b0;
-reg                   temp_m_axi_wvalid_reg = 1'b0, temp_m_axi_wvalid_next;
+reg [DATA_WIDTH-1:0]  temp_m_axi_wdata_reg;
+reg [STRB_WIDTH-1:0]  temp_m_axi_wstrb_reg;
+reg                   temp_m_axi_wlast_reg;
+reg [WUSER_WIDTH-1:0] temp_m_axi_wuser_reg;
+reg                   temp_m_axi_wvalid_reg, temp_m_axi_wvalid_next;
 
 // datapath control
 reg store_axi_w_int_to_output;
